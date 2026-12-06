@@ -1,61 +1,50 @@
+import { Camera } from 'lucide-react';
 import { SITE_MEDIA } from '../data/siteMedia.js';
 import MediaFrame from './MediaFrame';
+import { ScrollReveal } from './MotionPrimitives';
 
 export default function MomentsMarqueeSection() {
   const rowOne = [...SITE_MEDIA.momentsRowOne, ...SITE_MEDIA.momentsRowOne];
   const rowTwo = [...SITE_MEDIA.momentsRowTwo, ...SITE_MEDIA.momentsRowTwo];
 
   return (
-    <section
-      id="moments"
-      className="py-20 lg:py-28 bg-[#121212] text-[#FAF9F6] border-b border-white/10 overflow-hidden relative scroll-mt-20 bg-dark-dots"
-    >
-      {/* Ambient Soft Glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-[#CCFF00]/10 blur-[130px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-[#FF5E3A]/10 blur-[130px]"
-      />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <section id="moments" className="py-20 lg:py-28 bg-white overflow-hidden scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+        <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <span className="inline-block font-mono-spec text-xs uppercase tracking-widest text-[#CCFF00] mb-3">
-              // Dokkhozatra Moments
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E9DCFF]/75 text-[#7541C8] text-xs font-bold uppercase tracking-wider mb-3">
+              <Camera className="w-3.5 h-3.5" />
+              Dokkhozatra Moments
             </span>
-            <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.03]">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#211536] leading-[1.08]">
               Every Moment Creates A Future.
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-neutral-400 max-w-md">
+          <p className="text-sm sm:text-base text-[#211536]/65 max-w-md">
             Thousands of students, unforgettable experiences, practical learning, and moments that
             shape tomorrow’s leaders.
           </p>
-        </div>
+        </ScrollReveal>
       </div>
 
-      {/* Dual-Row Infinite Editorial Gallery Marquee (Pauses on Hover) */}
-      <div className="relative space-y-5 marquee-container">
+      {/* Dual-Row Seamless Editorial Photography Marquee (Pauses on Hover) */}
+      <div className="space-y-5 marquee-container">
         <div className="overflow-hidden">
           <div className="animate-marquee-left gap-5 pr-5">
             {rowOne.map((item, idx) => (
               <div
                 key={`${item.id}-${idx}`}
-                className="group w-[300px] sm:w-[350px] shrink-0 bg-white/[0.05] backdrop-blur-md p-3 rounded-[24px] border border-white/10 hover:border-[#CCFF00]/40 transition-colors"
+                className="group w-[300px] sm:w-[360px] shrink-0 bg-[#F8F5FC] p-3 rounded-3xl border border-[#7541C8]/12 shadow-sm hover:shadow-lg hover:border-[#7541C8]/30 transition-all"
               >
                 <MediaFrame
                   media={item}
                   aspectClass="aspect-[4/3]"
-                  dark
-                  className="rounded-[16px]"
+                  className="rounded-2xl"
                 />
                 <div className="pt-3 px-1.5 flex items-center justify-between text-xs">
-                  <span className="font-display font-bold text-white">{item.caption}</span>
-                  <span className="font-mono-spec text-[10px] text-[#CCFF00]">
-                    #{String((idx % 4) + 1).padStart(2, '0')}
+                  <span className="font-display font-bold text-[#211536]">{item.caption}</span>
+                  <span className="font-mono-spec text-[11px] font-semibold text-[#7541C8]">
+                    0{(idx % 4) + 1}
                   </span>
                 </div>
               </div>
@@ -68,18 +57,17 @@ export default function MomentsMarqueeSection() {
             {rowTwo.map((item, idx) => (
               <div
                 key={`${item.id}-${idx}`}
-                className="group w-[300px] sm:w-[350px] shrink-0 bg-white/[0.04] backdrop-blur-md p-3 rounded-[24px] border border-white/10 hover:border-[#FF5E3A]/40 transition-colors"
+                className="group w-[300px] sm:w-[360px] shrink-0 bg-[#F8F5FC] p-3 rounded-3xl border border-[#7541C8]/12 shadow-sm hover:shadow-lg hover:border-[#7541C8]/30 transition-all"
               >
                 <MediaFrame
                   media={item}
                   aspectClass="aspect-[4/3]"
-                  dark
-                  className="rounded-[16px]"
+                  className="rounded-2xl"
                 />
                 <div className="pt-3 px-1.5 flex items-center justify-between text-xs">
-                  <span className="font-display font-bold text-neutral-200">{item.caption}</span>
-                  <span className="font-mono-spec text-[10px] text-[#FF5E3A]">
-                    #{String((idx % 4) + 5).padStart(2, '0')}
+                  <span className="font-display font-bold text-[#211536]">{item.caption}</span>
+                  <span className="font-mono-spec text-[11px] font-semibold text-[#7541C8]">
+                    0{(idx % 4) + 5}
                   </span>
                 </div>
               </div>

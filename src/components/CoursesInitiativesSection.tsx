@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Check, Sparkles } from 'lucide-react';
 import { COURSES_AND_INITIATIVES } from '../data/siteContent';
 import MediaFrame from './MediaFrame';
+import { ScrollReveal, EASE_PREMIUM } from './MotionPrimitives';
 
 interface CoursesInitiativesSectionProps {
   onApply: () => void;
@@ -32,32 +33,26 @@ export default function CoursesInitiativesSection({
   return (
     <section
       id="courses"
-      className="py-20 lg:py-28 bg-[#FAF9F6] border-b border-black/10 scroll-mt-20 relative overflow-hidden"
+      className="py-20 lg:py-28 bg-[#F8F5FC] border-y border-[#7541C8]/10 scroll-mt-20 relative overflow-hidden"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-[#CCFF00]/20 blur-[120px]"
-      />
-
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header + Category Filter Pills */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 font-mono-spec text-xs uppercase tracking-widest text-[#FF5E3A] font-semibold mb-3">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#7541C8] border border-[#7541C8]/15 text-xs font-bold uppercase tracking-wider mb-3">
               <Sparkles className="w-3.5 h-3.5" />
-              Flagship Initiatives & Programs
+              Programs & Flagship Initiatives
             </span>
-            <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] text-[#121212] leading-[1.03]">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#211536] leading-[1.08]">
               Built for Action.{' '}
-              <span className="text-neutral-400">Zero Passive Lectures.</span>
+              <span className="text-[#7541C8]">Zero Passive Lectures.</span>
             </h2>
           </div>
 
-          {/* Interactive Filter Pills */}
           <div
             role="tablist"
             aria-label="Filter programs and initiatives"
-            className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-white border border-black/10 shadow-xs self-start"
+            className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-white border border-[#7541C8]/15 shadow-xs self-start"
           >
             {CATEGORIES.map((cat) => {
               const active = activeCategory === cat;
@@ -70,8 +65,8 @@ export default function CoursesInitiativesSection({
                   onClick={() => setActiveCategory(cat)}
                   className={`px-4 py-2 rounded-full text-xs font-display font-bold transition-all cursor-pointer ${
                     active
-                      ? 'bg-[#121212] text-[#CCFF00] shadow-xs'
-                      : 'text-neutral-600 hover:text-[#121212] hover:bg-black/[0.04]'
+                      ? 'bg-[#7541C8] text-white shadow-sm'
+                      : 'text-[#211536]/70 hover:text-[#7541C8] hover:bg-[#F8F5FC]'
                   }`}
                 >
                   {cat}
@@ -79,9 +74,9 @@ export default function CoursesInitiativesSection({
               );
             })}
           </div>
-        </div>
+        </ScrollReveal>
 
-        {/* Curated Asymmetric Editorial Showcase Grid */}
+        {/* Responsive Program Cards Grid */}
         <motion.div layout className="grid grid-cols-1 md:grid-cols-12 gap-6">
           <AnimatePresence mode="popLayout">
             {filtered.map((course, idx) => {
@@ -105,13 +100,15 @@ export default function CoursesInitiativesSection({
                   initial={{ opacity: 0, y: 18, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.3 }}
-                  className={`${spanClass} group rounded-3xl bg-white border transition-all duration-300 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl ${
-                    isHighlighted ? 'border-[#121212] ring-2 ring-[#CCFF00]' : 'border-black/[0.12]'
+                  transition={{ duration: 0.35, ease: EASE_PREMIUM }}
+                  whileHover={{ y: -5 }}
+                  className={`${spanClass} group rounded-3xl bg-white border transition-all duration-300 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl hover:shadow-[#7541C8]/12 ${
+                    isHighlighted
+                      ? 'border-[#7541C8] ring-2 ring-[#A982F0]/50'
+                      : 'border-[#7541C8]/12'
                   }`}
                 >
                   <div>
-                    {/* Editorial Photo Frame with Sleek Aligned Badges */}
                     <div className="p-3 pb-0 relative">
                       <MediaFrame
                         media={course.media}
@@ -119,42 +116,41 @@ export default function CoursesInitiativesSection({
                         className="rounded-2xl"
                       />
                       <span
-                        className={`absolute top-6 left-6 px-3 py-1 rounded-full font-mono-spec text-[11px] font-semibold border border-black/[0.12] shadow-sm ${
+                        className={`absolute top-6 left-6 px-3 py-1 rounded-full text-[11px] font-bold shadow-sm ${
                           idx % 2 === 0
-                            ? 'bg-[#CCFF00] text-[#121212]'
-                            : 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
+                            ? 'bg-[#211536]/90 text-[#FFCB70] backdrop-blur-md'
+                            : 'bg-[#7541C8]/90 text-white backdrop-blur-md'
                         }`}
                       >
                         {course.tag}
                       </span>
-                      <span className="absolute top-6 right-6 font-bn text-xs font-bold px-3 py-1 rounded-full bg-[#121212]/85 backdrop-blur-md text-white border border-white/15">
+                      <span className="absolute top-6 right-6 font-bn text-xs font-bold px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[#211536] shadow-sm">
                         {course.bnTag}
                       </span>
                     </div>
 
-                    {/* Content */}
                     <div className="p-6 sm:p-7 space-y-3.5">
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono-spec text-neutral-500">
-                        <span className="font-semibold text-[#121212] bg-[#F4F1EA] px-2.5 py-0.5 rounded-full">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#211536]/60">
+                        <span className="font-bold text-[#7541C8] bg-[#E9DCFF]/60 px-2.5 py-0.5 rounded-full">
                           {course.stat}
                         </span>
                         <span>•</span>
                         <span>{course.duration}</span>
                       </div>
 
-                      <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#121212] leading-snug">
+                      <h3 className="font-display font-bold text-xl sm:text-2xl text-[#211536] leading-snug">
                         {course.title}
                       </h3>
 
-                      <p className="text-sm text-neutral-600 leading-relaxed">{course.summary}</p>
+                      <p className="text-sm text-[#211536]/70 leading-relaxed">{course.summary}</p>
 
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {course.outcomes.map((out) => (
                           <span
                             key={out}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-black/8 text-[11px] font-semibold text-neutral-700"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F8F5FC] border border-[#7541C8]/12 text-[11px] font-semibold text-[#211536]"
                           >
-                            <Check className="w-3 h-3 text-[#FF5E3A]" />
+                            <Check className="w-3 h-3 text-[#7541C8]" />
                             {out}
                           </span>
                         ))}
@@ -162,19 +158,20 @@ export default function CoursesInitiativesSection({
                     </div>
                   </div>
 
-                  {/* Card Action Bar */}
-                  <div className="px-6 sm:px-7 py-4 border-t border-black/8 bg-[#FAF9F6]/60 flex items-center justify-between gap-3">
-                    <span className="font-mono-spec text-[11px] text-neutral-500 truncate">
+                  <div className="px-6 sm:px-7 py-4 border-t border-[#7541C8]/10 bg-[#F8F5FC]/60 flex items-center justify-between gap-3">
+                    <span className="text-xs font-medium text-[#211536]/60 truncate">
                       {course.format}
                     </span>
-                    <button
+                    <motion.button
                       type="button"
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.97 }}
                       onClick={onApply}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#121212] text-[#CCFF00] font-display font-bold text-xs hover:bg-[#CCFF00] hover:text-[#121212] border border-[#121212] transition-colors shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#7541C8] to-[#8B5CF6] text-white font-display font-bold text-xs shadow-sm hover:shadow-md hover:shadow-[#7541C8]/30 transition-all shrink-0 cursor-pointer"
                     >
-                      Apply
+                      Apply Now
                       <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
+                    </motion.button>
                   </div>
                 </motion.article>
               );

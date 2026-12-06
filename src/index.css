@@ -2,22 +2,31 @@
 
 @layer base {
   :root {
-    --font-display: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
-    --font-sans: 'DM Sans', system-ui, sans-serif;
-    --font-bn: 'Hind Siliguri', 'DM Sans', system-ui, sans-serif;
+    --purple-deep: #211536;
+    --purple-royal: #7541c8;
+    --purple-secondary: #8b5cf6;
+    --purple-lavender: #a982f0;
+    --purple-lilac: #e9dcff;
+    --purple-bg: #f8f5fc;
+    --accent-warm: #ffcb70;
+    --accent-mint: #b8f2d0;
+
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-bn: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #faf9f6;
-    color: #121212;
+    background-color: #f8f5fc;
+    color: #211536;
     overflow-x: hidden;
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
   }
 
   .font-bn {
@@ -29,25 +38,35 @@
   }
 }
 
-/* Refined architectural dot & hairline textures */
-.bg-editorial-dots {
-  background-image: radial-gradient(rgba(18, 18, 18, 0.085) 1px, transparent 1px);
-  background-size: 24px 24px;
+/* Subtle purple editorial patterns */
+.bg-purple-dots {
+  background-image: radial-gradient(rgba(117, 65, 200, 0.12) 1px, transparent 1px);
+  background-size: 26px 26px;
 }
 
-.bg-editorial-grid {
+.bg-dark-purple-grid {
   background-image:
-    linear-gradient(to right, rgba(18, 18, 18, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(18, 18, 18, 0.04) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(to right, rgba(233, 220, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(233, 220, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-.bg-dark-dots {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-  background-size: 24px 24px;
+/* Slow living gradient drift for Hero / CTA */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
-/* Infinite smooth marquee keyframes */
+.animate-gradient-slow {
+  background-size: 200% 200%;
+  animation: gradient-shift 14s ease infinite;
+}
+
+/* Smooth infinite marquee */
 @keyframes marquee-left {
   0% {
     transform: translateX(0%);
@@ -69,13 +88,13 @@
 .animate-marquee-left {
   display: flex;
   width: max-content;
-  animation: marquee-left 34s linear infinite;
+  animation: marquee-left 36s linear infinite;
 }
 
 .animate-marquee-right {
   display: flex;
   width: max-content;
-  animation: marquee-right 38s linear infinite;
+  animation: marquee-right 40s linear infinite;
 }
 
 .marquee-container:hover .animate-marquee-left,
@@ -83,17 +102,26 @@
   animation-play-state: paused;
 }
 
-/* Smooth custom scrollbar */
+/* Respect user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-gradient-slow {
+    animation: none !important;
+  }
+}
+
+/* Clean purple scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #faf9f6;
+  background: #f8f5fc;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(18, 18, 18, 0.28);
+  background: rgba(117, 65, 200, 0.35);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #121212;
+  background: #7541c8;
 }

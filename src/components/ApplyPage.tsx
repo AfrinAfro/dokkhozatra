@@ -66,25 +66,20 @@ ${motivation}`;
   )}&body=${encodeURIComponent(mailtoBody)}`;
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] bg-editorial-dots pb-24 relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-[#CCFF00]/25 blur-[120px]"
-      />
-
-      {/* Floating Glass Top Bar */}
-      <div className="sticky top-0 z-40 px-4 sm:px-6 pt-3">
-        <div className="max-w-6xl mx-auto rounded-full bg-[#FAF9F6]/85 backdrop-blur-xl border border-black/10 px-5 h-14 flex items-center justify-between gap-4 shadow-sm">
+    <div className="min-h-screen bg-[#F8F5FC] bg-purple-dots pb-24 relative overflow-hidden">
+      {/* Top Bar */}
+      <div className="sticky top-0 z-40 bg-white/88 backdrop-blur-xl border-b border-[#7541C8]/12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex items-center gap-2 text-sm font-display font-bold text-[#121212] hover:text-[#FF5E3A] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-display font-bold text-[#211536] hover:text-[#7541C8] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to home
           </button>
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#CCFF00] border border-black/10 font-mono-spec text-[11px] font-bold uppercase text-[#121212]">
-            <span className="w-2 h-2 rounded-full bg-[#121212] animate-pulse" />
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B8F2D0]/60 text-[#211536] text-xs font-bold">
+            <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
             Applications open
           </span>
         </div>
@@ -92,41 +87,41 @@ ${motivation}`;
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
         <div className="max-w-2xl mb-10">
-          <span className="font-bn text-sm font-bold text-[#FF5E3A]">
+          <span className="font-bn text-sm font-bold text-[#7541C8]">
             {BRAND_INFO.bnName} · {BRAND_INFO.sloganBn}
           </span>
-          <h1 className="font-display font-extrabold text-4xl sm:text-5xl tracking-[-0.03em] text-[#121212] mt-1">
+          <h1 className="font-display font-extrabold text-4xl sm:text-5xl text-[#211536] mt-1">
             Join Dokkhozatra.
           </h1>
-          <p className="text-base text-neutral-600 mt-3 leading-relaxed">
+          <p className="text-base text-[#211536]/65 mt-3 leading-relaxed">
             Build your future with practical skills, mentorship, and real-world opportunities.
           </p>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           {/* Application Form */}
-          <div className="lg:col-span-8 bg-white border border-black/10 rounded-[28px] p-6 sm:p-9 shadow-[0_24px_60px_-24px_rgba(18,18,18,0.14)]">
+          <div className="lg:col-span-8 bg-white border border-[#7541C8]/12 rounded-3xl p-6 sm:p-9 shadow-sm">
             {submitted ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 className="py-10 text-center space-y-5"
               >
-                <div className="w-16 h-16 rounded-full bg-[#CCFF00] border border-black/10 flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-8 h-8 text-[#121212]" />
+                <div className="w-16 h-16 rounded-full bg-[#B8F2D0]/70 flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-8 h-8 text-[#211536]" />
                 </div>
-                <h2 className="font-display font-extrabold text-3xl text-[#121212]">
+                <h2 className="font-display font-extrabold text-3xl text-[#211536]">
                   Application Ready, {fullName}!
                 </h2>
-                <p className="text-sm sm:text-base text-neutral-600 max-w-md mx-auto leading-relaxed">
+                <p className="text-sm sm:text-base text-[#211536]/70 max-w-md mx-auto leading-relaxed">
                   Click below to deliver your application directly to our mentor review team at{' '}
-                  <strong className="text-[#121212]">{BRAND_INFO.email}</strong> or confirm via
+                  <strong className="text-[#211536]">{BRAND_INFO.email}</strong> or confirm via
                   WhatsApp.
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                   <a
                     href={mailtoUrl}
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#121212] text-[#CCFF00] font-display font-bold text-sm hover:bg-[#CCFF00] hover:text-[#121212] border border-[#121212] transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#7541C8] to-[#8B5CF6] text-white font-display font-bold text-sm shadow-md cursor-pointer"
                   >
                     <Mail className="w-4 h-4" />
                     Send to {BRAND_INFO.email}
@@ -137,7 +132,7 @@ ${motivation}`;
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#CCFF00] text-[#121212] font-display font-bold text-sm border border-black/10 hover:bg-white transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#E9DCFF] text-[#211536] font-display font-bold text-sm hover:bg-[#FFCB70] transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" />
                     Confirm on WhatsApp
@@ -150,7 +145,7 @@ ${motivation}`;
                   <div>
                     <label
                       htmlFor="apply-name"
-                      className="block font-mono-spec text-[11px] font-bold uppercase text-neutral-600 mb-1.5"
+                      className="block text-xs font-bold uppercase tracking-wider text-[#211536]/70 mb-1.5"
                     >
                       Full Name *
                     </label>
@@ -161,13 +156,13 @@ ${motivation}`;
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Your full name"
-                      className="w-full px-4 py-3 rounded-xl bg-[#FAF9F6] border border-black/10 text-sm focus:outline-none focus:bg-white focus:border-[#121212] transition-colors"
+                      className="w-full px-4 py-3 rounded-xl bg-[#F8F5FC] border border-[#7541C8]/15 text-sm focus:outline-none focus:bg-white focus:border-[#7541C8] transition-colors"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="apply-email"
-                      className="block font-mono-spec text-[11px] font-bold uppercase text-neutral-600 mb-1.5"
+                      className="block text-xs font-bold uppercase tracking-wider text-[#211536]/70 mb-1.5"
                     >
                       Email Address *
                     </label>
@@ -178,7 +173,7 @@ ${motivation}`;
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full px-4 py-3 rounded-xl bg-[#FAF9F6] border border-black/10 text-sm focus:outline-none focus:bg-white focus:border-[#121212] transition-colors"
+                      className="w-full px-4 py-3 rounded-xl bg-[#F8F5FC] border border-[#7541C8]/15 text-sm focus:outline-none focus:bg-white focus:border-[#7541C8] transition-colors"
                     />
                   </div>
                 </div>
@@ -187,7 +182,7 @@ ${motivation}`;
                   <div>
                     <label
                       htmlFor="apply-phone"
-                      className="block font-mono-spec text-[11px] font-bold uppercase text-neutral-600 mb-1.5"
+                      className="block text-xs font-bold uppercase tracking-wider text-[#211536]/70 mb-1.5"
                     >
                       Phone Number *
                     </label>
@@ -198,13 +193,13 @@ ${motivation}`;
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+880 1XXX-XXXXXX"
-                      className="w-full px-4 py-3 rounded-xl bg-[#FAF9F6] border border-black/10 text-sm focus:outline-none focus:bg-white focus:border-[#121212] transition-colors"
+                      className="w-full px-4 py-3 rounded-xl bg-[#F8F5FC] border border-[#7541C8]/15 text-sm focus:outline-none focus:bg-white focus:border-[#7541C8] transition-colors"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="apply-profession"
-                      className="block font-mono-spec text-[11px] font-bold uppercase text-neutral-600 mb-1.5"
+                      className="block text-xs font-bold uppercase tracking-wider text-[#211536]/70 mb-1.5"
                     >
                       Current Profession / Student Status
                     </label>
@@ -214,13 +209,13 @@ ${motivation}`;
                       value={profession}
                       onChange={(e) => setProfession(e.target.value)}
                       placeholder="e.g. Student, Designer"
-                      className="w-full px-4 py-3 rounded-xl bg-[#FAF9F6] border border-black/10 text-sm focus:outline-none focus:bg-white focus:border-[#121212] transition-colors"
+                      className="w-full px-4 py-3 rounded-xl bg-[#F8F5FC] border border-[#7541C8]/15 text-sm focus:outline-none focus:bg-white focus:border-[#7541C8] transition-colors"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <span className="block font-mono-spec text-[11px] font-bold uppercase text-neutral-600 mb-2.5">
+                  <span className="block text-xs font-bold uppercase tracking-wider text-[#211536]/70 mb-2.5">
                     Age Range / Current Status
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -231,10 +226,10 @@ ${motivation}`;
                           key={opt}
                           type="button"
                           onClick={() => setStatus(opt)}
-                          className={`px-3.5 py-2 rounded-full border text-xs font-bold transition-all cursor-pointer ${
+                          className={`px-3.5 py-2 rounded-full border text-xs font-semibold transition-all cursor-pointer ${
                             active
-                              ? 'bg-[#121212] text-[#CCFF00] border-[#121212]'
-                              : 'bg-[#FAF9F6] text-neutral-700 border-black/10 hover:border-black/30'
+                              ? 'bg-[#7541C8] text-white border-[#7541C8]'
+                              : 'bg-[#F8F5FC] text-[#211536] border-[#7541C8]/15 hover:border-[#7541C8]/40'
                           }`}
                         >
                           {opt}
@@ -245,7 +240,7 @@ ${motivation}`;
                 </div>
 
                 <div>
-                  <span className="block font-mono-spec text-[11px] font-bold uppercase text-neutral-600 mb-2.5">
+                  <span className="block text-xs font-bold uppercase tracking-wider text-[#211536]/70 mb-2.5">
                     Area of Interest (Select one or more)
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -256,10 +251,10 @@ ${motivation}`;
                           key={item}
                           type="button"
                           onClick={() => toggleInterest(item)}
-                          className={`px-3.5 py-2 rounded-full border text-xs font-bold transition-all cursor-pointer ${
+                          className={`px-3.5 py-2 rounded-full border text-xs font-semibold transition-all cursor-pointer ${
                             selected
-                              ? 'bg-[#CCFF00] text-[#121212] border-black/20 shadow-2xs'
-                              : 'bg-white text-neutral-700 border-black/10 hover:border-black/30'
+                              ? 'bg-[#E9DCFF] text-[#211536] border-[#7541C8]'
+                              : 'bg-white text-[#211536]/75 border-[#7541C8]/15 hover:border-[#7541C8]/40'
                           }`}
                         >
                           {selected ? '✓ ' : '+ '}
@@ -274,7 +269,7 @@ ${motivation}`;
                   <div>
                     <label
                       htmlFor="apply-level"
-                      className="block font-mono-spec text-[11px] font-bold uppercase text-neutral-600 mb-1.5"
+                      className="block text-xs font-bold uppercase tracking-wider text-[#211536]/70 mb-1.5"
                     >
                       Current Skill Level
                     </label>
@@ -282,7 +277,7 @@ ${motivation}`;
                       id="apply-level"
                       value={skillLevel}
                       onChange={(e) => setSkillLevel(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-[#FAF9F6] border border-black/10 text-sm focus:outline-none focus:bg-white focus:border-[#121212]"
+                      className="w-full px-4 py-3 rounded-xl bg-[#F8F5FC] border border-[#7541C8]/15 text-sm focus:outline-none focus:bg-white focus:border-[#7541C8]"
                     >
                       <option value="Beginner">Beginner</option>
                       <option value="Intermediate">Intermediate</option>
@@ -292,7 +287,7 @@ ${motivation}`;
                   <div>
                     <label
                       htmlFor="apply-portfolio"
-                      className="block font-mono-spec text-[11px] font-bold uppercase text-neutral-600 mb-1.5"
+                      className="block text-xs font-bold uppercase tracking-wider text-[#211536]/70 mb-1.5"
                     >
                       Portfolio / Social Profile
                     </label>
@@ -302,7 +297,7 @@ ${motivation}`;
                       value={portfolio}
                       onChange={(e) => setPortfolio(e.target.value)}
                       placeholder="LinkedIn / Facebook / Behance / GitHub"
-                      className="w-full px-4 py-3 rounded-xl bg-[#FAF9F6] border border-black/10 text-sm focus:outline-none focus:bg-white focus:border-[#121212]"
+                      className="w-full px-4 py-3 rounded-xl bg-[#F8F5FC] border border-[#7541C8]/15 text-sm focus:outline-none focus:bg-white focus:border-[#7541C8]"
                     />
                   </div>
                 </div>
@@ -310,7 +305,7 @@ ${motivation}`;
                 <div>
                   <label
                     htmlFor="apply-goal"
-                    className="block font-mono-spec text-[11px] font-bold uppercase text-neutral-600 mb-1.5"
+                    className="block text-xs font-bold uppercase tracking-wider text-[#211536]/70 mb-1.5"
                   >
                     Learning Goal
                   </label>
@@ -320,14 +315,14 @@ ${motivation}`;
                     value={learningGoal}
                     onChange={(e) => setLearningGoal(e.target.value)}
                     placeholder="What would you like to achieve through Dokkhozatra?"
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF9F6] border border-black/10 text-sm focus:outline-none focus:bg-white focus:border-[#121212] resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-[#F8F5FC] border border-[#7541C8]/15 text-sm focus:outline-none focus:bg-white focus:border-[#7541C8] resize-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="apply-motivation"
-                    className="block font-mono-spec text-[11px] font-bold uppercase text-neutral-600 mb-1.5"
+                    className="block text-xs font-bold uppercase tracking-wider text-[#211536]/70 mb-1.5"
                   >
                     Why do you want to join Dokkhozatra?
                   </label>
@@ -337,13 +332,13 @@ ${motivation}`;
                     value={motivation}
                     onChange={(e) => setMotivation(e.target.value)}
                     placeholder="Tell us your motivation…"
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF9F6] border border-black/10 text-sm focus:outline-none focus:bg-white focus:border-[#121212] resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-[#F8F5FC] border border-[#7541C8]/15 text-sm focus:outline-none focus:bg-white focus:border-[#7541C8] resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-[#121212] text-[#CCFF00] font-display font-bold text-base hover:bg-[#CCFF00] hover:text-[#121212] border border-[#121212] transition-all cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-gradient-to-r from-[#7541C8] to-[#8B5CF6] text-white font-display font-bold text-base shadow-lg shadow-[#7541C8]/30 hover:opacity-95 transition-opacity cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   Apply to Dokkhozatra
@@ -352,21 +347,21 @@ ${motivation}`;
             )}
           </div>
 
-          {/* Right Contact & Support Sidebar */}
+          {/* Sidebar */}
           <aside className="lg:col-span-4 space-y-5">
-            <div className="bg-[#121212] text-[#FAF9F6] border border-white/10 rounded-[28px] p-6 sm:p-7 shadow-xl space-y-5">
-              <span className="font-mono-spec text-[11px] uppercase tracking-widest text-[#CCFF00] font-bold">
-                // Contact Information
+            <div className="bg-gradient-to-br from-[#211536] to-[#341E5C] text-white rounded-3xl p-6 sm:p-7 shadow-xl space-y-5">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#FFCB70]">
+                Contact Information
               </span>
 
               <div className="space-y-4 text-sm">
                 <a
                   href={`mailto:${BRAND_INFO.email}`}
-                  className="flex items-start gap-3 hover:text-[#CCFF00] transition-colors"
+                  className="flex items-start gap-3 hover:text-[#FFCB70] transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-[#CCFF00] mt-0.5 shrink-0" />
+                  <Mail className="w-4 h-4 text-[#A982F0] mt-0.5 shrink-0" />
                   <div>
-                    <div className="text-xs text-neutral-400">Email</div>
+                    <div className="text-xs text-[#E9DCFF]/60">Email</div>
                     <div className="font-semibold">{BRAND_INFO.email}</div>
                   </div>
                 </a>
@@ -375,35 +370,35 @@ ${motivation}`;
                   href={BRAND_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-3 hover:text-[#CCFF00] transition-colors"
+                  className="flex items-start gap-3 hover:text-[#B8F2D0] transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#CCFF00] mt-0.5 shrink-0" />
+                  <MessageCircle className="w-4 h-4 text-[#B8F2D0] mt-0.5 shrink-0" />
                   <div>
-                    <div className="text-xs text-neutral-400">WhatsApp Support</div>
+                    <div className="text-xs text-[#E9DCFF]/60">WhatsApp Support</div>
                     <div className="font-semibold">{BRAND_INFO.whatsappDisplay}</div>
                   </div>
                 </a>
 
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#FF5E3A] mt-0.5 shrink-0" />
+                  <MapPin className="w-4 h-4 text-[#FFCB70] mt-0.5 shrink-0" />
                   <div>
-                    <div className="text-xs text-neutral-400">Location</div>
+                    <div className="text-xs text-[#E9DCFF]/60">Location</div>
                     <div className="font-semibold">{BRAND_INFO.location}</div>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Clock className="w-4 h-4 text-[#FF5E3A] mt-0.5 shrink-0" />
+                  <Clock className="w-4 h-4 text-[#FFCB70] mt-0.5 shrink-0" />
                   <div>
-                    <div className="text-xs text-neutral-400">Support Hours</div>
+                    <div className="text-xs text-[#E9DCFF]/60">Support Hours</div>
                     <div className="font-semibold">{BRAND_INFO.supportHours}</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="bg-[#CCFF00] text-[#121212] border border-black/10 rounded-[28px] p-6 space-y-2.5">
-              <div className="inline-flex items-center gap-1.5 font-mono-spec text-[11px] uppercase font-bold">
+            <div className="bg-[#E9DCFF]/70 text-[#211536] border border-[#7541C8]/15 rounded-3xl p-6 space-y-2.5">
+              <div className="inline-flex items-center gap-1.5 text-xs uppercase font-bold text-[#7541C8]">
                 <Sparkles className="w-3.5 h-3.5" />
                 Response Promise
               </div>
