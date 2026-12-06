@@ -106,24 +106,23 @@ export default function CoursesInitiativesSection({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.3 }}
-                  className={`${spanClass} group rounded-[28px] bg-white border transition-all duration-300 overflow-hidden flex flex-col justify-between shadow-[0_12px_36px_-18px_rgba(18,18,18,0.14)] hover:shadow-[0_24px_60px_-20px_rgba(18,18,18,0.22)] ${
-                    isHighlighted ? 'border-[#121212] ring-2 ring-[#CCFF00]' : 'border-black/10'
+                  className={`${spanClass} group rounded-3xl bg-white border transition-all duration-300 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl ${
+                    isHighlighted ? 'border-[#121212] ring-2 ring-[#CCFF00]' : 'border-black/[0.12]'
                   }`}
                 >
                   <div>
-                    {/* Editorial Photo Frame with Tilted Sticker Tags */}
+                    {/* Editorial Photo Frame with Sleek Aligned Badges */}
                     <div className="p-3 pb-0 relative">
                       <MediaFrame
                         media={course.media}
                         aspectClass="aspect-[16/10]"
-                        className="rounded-[20px]"
+                        className="rounded-2xl"
                       />
-                      {/* Tilted Sticker Tag */}
                       <span
-                        className={`absolute top-6 left-6 px-3 py-1 rounded-full font-mono-spec text-[11px] font-bold border border-black/15 shadow-sm transition-transform duration-300 group-hover:rotate-0 ${
+                        className={`absolute top-6 left-6 px-3 py-1 rounded-full font-mono-spec text-[11px] font-semibold border border-black/[0.12] shadow-sm ${
                           idx % 2 === 0
-                            ? 'bg-[#CCFF00] text-[#121212] -rotate-2'
-                            : 'bg-[#FF5E3A] text-white rotate-2'
+                            ? 'bg-[#CCFF00] text-[#121212]'
+                            : 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
                         }`}
                       >
                         {course.tag}

@@ -25,71 +25,69 @@ export default function HeroEditorial({ onStartLearning }: HeroEditorialProps) {
   return (
     <section
       id="home"
-      className="relative pt-28 sm:pt-32 lg:pt-36 bg-[#FAF9F6] bg-editorial-dots border-b border-black/10 overflow-hidden"
+      className="relative pt-24 sm:pt-28 lg:pt-28 bg-[#FAF9F6] bg-editorial-dots border-b border-black/[0.12] overflow-hidden"
     >
-      {/* Layered Soft Radial Ambient Glows */}
+      {/* Subtle Ambient Radial Glows */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 -left-24 w-[540px] h-[540px] rounded-full bg-[#CCFF00]/25 blur-[120px]"
+        className="pointer-events-none absolute -top-28 -left-24 w-[480px] h-[480px] rounded-full bg-[#CCFF00]/22 blur-[120px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-16 right-[-10%] w-[520px] h-[520px] rounded-full bg-[#FF5E3A]/15 blur-[130px]"
+        className="pointer-events-none absolute top-12 right-[-8%] w-[460px] h-[460px] rounded-full bg-[#FF5E3A]/12 blur-[120px]"
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 lg:pb-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* LEFT: Kinetic Headline, Value Prop & Tactile Dual CTAs */}
-          <div className="lg:col-span-6 space-y-7">
-            {/* Live Community Pulse Pill */}
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 lg:pb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+          {/* LEFT: Balanced Above-the-Fold Headline, Subtext, Dual CTAs & Sleek Skill Pills */}
+          <div className="lg:col-span-6 space-y-5">
+            {/* Live Community Pulse Badge */}
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-black/10 shadow-xs"
+              transition={{ duration: 0.4 }}
+              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-black/[0.12] shadow-sm"
             >
-              <span className="relative flex h-2.5 w-2.5">
+              <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span className="font-mono-spec text-[11px] font-semibold uppercase tracking-wider text-[#121212]">
+              <span className="font-mono-spec text-[11px] font-medium tracking-wide text-neutral-800">
                 🇧🇩 Bangladesh’s First Practical Learning System
               </span>
             </motion.div>
 
-            {/* Oversized Tight-Tracking Display Headline */}
+            {/* Sharp, Balanced Plus Jakarta Sans Display Headline */}
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.06 }}
-              className="space-y-4"
+              transition={{ duration: 0.45, delay: 0.05 }}
+              className="space-y-3"
             >
-              <h1 className="font-display font-extrabold text-[2.7rem] sm:text-6xl xl:text-[4.25rem] tracking-[-0.04em] leading-[0.98] text-[#121212]">
+              <h1 className="font-display font-extrabold text-4xl sm:text-5xl xl:text-[3.55rem] tracking-[-0.03em] leading-[1.06] text-[#121212]">
                 Build Skills That{' '}
-                <span className="relative inline-block">
-                  <span className="relative z-10 px-2.5 py-0.5 bg-[#CCFF00] rounded-xl -rotate-1 inline-block border border-black/15">
-                    Create
-                  </span>
+                <span className="inline-block px-2.5 py-0.5 bg-[#CCFF00] rounded-xl">
+                  Create
                 </span>{' '}
                 Opportunities.
               </h1>
 
-              {/* Bengali Slogan Highlight */}
-              <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                <span className="font-bn text-lg sm:text-xl font-bold text-[#121212]">
+              {/* Clean Bilingual Tagline Row */}
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="font-bn text-base sm:text-lg font-bold text-[#121212]">
                   “{BRAND_INFO.sloganBn}”
                 </span>
-                <span className="inline-flex items-center px-3 py-0.5 rounded-full bg-[#FF5E3A]/12 text-[#FF5E3A] font-bn text-xs sm:text-sm font-bold border border-[#FF5E3A]/25">
+                <span className="inline-flex items-center px-3 py-0.5 rounded-full bg-[#FF5E3A]/10 text-[#FF5E3A] font-bn text-xs sm:text-sm font-semibold border border-[#FF5E3A]/20">
                   {BRAND_INFO.subSloganBn}
                 </span>
               </div>
             </motion.div>
 
             <motion.p
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.12 }}
-              className="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-xl"
+              transition={{ duration: 0.45, delay: 0.1 }}
+              className="text-base text-neutral-600 leading-relaxed max-w-xl"
             >
               <strong className="text-[#121212] font-semibold">
                 Dokkhozatra ({BRAND_INFO.bnName})
@@ -99,24 +97,24 @@ export default function HeroEditorial({ onStartLearning }: HeroEditorialProps) {
               projects.
             </motion.p>
 
-            {/* Dual Tactile Buttons with Smooth Hover Fill & Arrow Slide */}
+            {/* Dual Tactile Buttons (Clearly Above the Fold) */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.18 }}
-              className="flex flex-wrap items-center gap-3.5 pt-1"
+              transition={{ duration: 0.45, delay: 0.15 }}
+              className="flex flex-wrap items-center gap-3 pt-1"
             >
               <motion.button
                 type="button"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={onStartLearning}
-                className="group relative inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#121212] text-[#FAF9F6] font-display font-bold text-sm sm:text-base overflow-hidden shadow-[0_14px_30px_-10px_rgba(18,18,18,0.45)] cursor-pointer"
+                className="group relative inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#121212] text-[#FAF9F6] font-display font-bold text-sm sm:text-[15px] overflow-hidden shadow-md hover:shadow-xl transition-shadow cursor-pointer"
               >
                 <span className="relative z-10 transition-colors duration-300 group-hover:text-[#121212]">
                   Start Learning
                 </span>
-                <span className="relative z-10 w-6 h-6 rounded-full bg-[#CCFF00] text-[#121212] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1 group-hover:bg-[#121212] group-hover:text-[#CCFF00]">
+                <span className="relative z-10 w-6 h-6 rounded-full bg-[#CCFF00] text-[#121212] flex items-center justify-center transition-all duration-300 group-hover:translate-x-0.5 group-hover:bg-[#121212] group-hover:text-[#CCFF00]">
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
                 <span className="absolute inset-0 bg-[#CCFF00] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
@@ -126,94 +124,83 @@ export default function HeroEditorial({ onStartLearning }: HeroEditorialProps) {
                 href="#courses"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className="group inline-flex items-center gap-2 px-7 py-4 rounded-full bg-white/90 text-[#121212] font-display font-bold text-sm sm:text-base border border-black/15 hover:border-[#121212] hover:bg-white shadow-xs transition-all"
+                className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#121212] font-display font-bold text-sm sm:text-[15px] border border-black/[0.12] shadow-sm hover:shadow-md hover:border-black/25 transition-all"
               >
                 Explore Programs
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </motion.a>
             </motion.div>
 
-            {/* Skill Pill Cluster */}
+            {/* Sleek, Uniformly Aligned Skill Pills (No Tilts, Lightweight) */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.55, delay: 0.26 }}
-              className="pt-2 flex flex-wrap items-center gap-2"
+              transition={{ duration: 0.5, delay: 0.22 }}
+              className="pt-1 flex flex-wrap items-center gap-2"
             >
               {HERO_SKILL_CHIPS.map((skill, idx) => (
-                <motion.span
+                <span
                   key={skill}
-                  whileHover={{ y: -2, scale: 1.04 }}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors cursor-default ${
+                  className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors cursor-default ${
                     idx === 0 || idx === 4
-                      ? 'bg-[#CCFF00]/75 text-[#121212] border-black/15'
+                      ? 'bg-[#CCFF00]/55 text-[#121212] border-black/[0.12]'
                       : idx === 6
-                        ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
-                        : 'bg-white/80 text-neutral-700 border-black/10'
+                        ? 'bg-[#FF5E3A]/12 text-[#FF5E3A] border-[#FF5E3A]/25'
+                        : 'bg-white/90 text-neutral-700 border-black/[0.12] hover:border-black/25'
                   }`}
                 >
                   {skill}
-                </motion.span>
+                </span>
               ))}
             </motion.div>
           </div>
 
-          {/* RIGHT: Dynamic Layered Bento Visual Showcase */}
+          {/* RIGHT: Single Clean Hero Media Frame + Sleek Non-Overlapping Pills & Pathway */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.14 }}
+            transition={{ duration: 0.55, delay: 0.12 }}
             className="lg:col-span-6 space-y-4"
           >
-            {/* Main Layered Photo Card + Floating Pulse Badges */}
-            <div className="relative group">
-              <div className="rounded-[28px] bg-white p-3 border border-black/10 shadow-[0_24px_60px_-20px_rgba(18,18,18,0.18)]">
-                <MediaFrame
-                  media={SITE_MEDIA.hero.mainVisual}
-                  className="rounded-[20px]"
-                  caption="LIVE PRACTICAL COHORTS · BD"
-                />
+            {/* Clean Hero Media Card */}
+            <div className="group rounded-3xl bg-white p-3 border border-black/[0.12] shadow-sm hover:shadow-xl transition-shadow duration-300">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-2.5">
+                <div className="inline-flex items-center gap-2 text-xs font-medium text-neutral-700">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-black/[0.12]">
+                    <Users className="w-3.5 h-3.5 text-[#121212]" />
+                    <strong className="text-[#121212]">12k+</strong> Learners
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-black/[0.12]">
+                    <Star className="w-3.5 h-3.5 text-[#FF5E3A] fill-[#FF5E3A]" />
+                    <strong className="text-[#121212]">4.9</strong> · 150+ Mentors
+                  </span>
+                </div>
+                <span className="font-mono-spec text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#CCFF00] text-[#121212] font-semibold">
+                  Non-Profit
+                </span>
               </div>
 
-              {/* Floating Top-Right Live Pulse Metric Card */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                className="hidden sm:flex items-center gap-3 absolute -top-5 -right-3 lg:-right-5 px-4 py-3 rounded-2xl bg-[#121212] text-[#FAF9F6] border border-white/15 shadow-xl"
-              >
-                <div className="w-9 h-9 rounded-xl bg-[#CCFF00] text-[#121212] flex items-center justify-center shrink-0">
-                  <Users className="w-4 h-4" />
-                </div>
-                <div className="leading-tight">
-                  <div className="font-display font-extrabold text-base text-white">12k+ Learners</div>
-                  <div className="text-[11px] text-neutral-400">150+ Mentors · 4.9★ Rated</div>
-                </div>
-              </motion.div>
-
-              {/* Floating Bottom-Left Rating Sticker */}
-              <motion.div
-                whileHover={{ rotate: 0, scale: 1.04 }}
-                className="hidden sm:inline-flex items-center gap-1.5 absolute -bottom-3 left-6 px-3.5 py-1.5 rounded-full bg-[#CCFF00] text-[#121212] font-mono-spec text-[11px] font-bold border border-black/15 shadow-md -rotate-2"
-              >
-                <Star className="w-3.5 h-3.5 fill-[#121212]" />
-                NON-PROFIT SOCIAL ENTERPRISE
-              </motion.div>
+              <MediaFrame
+                media={SITE_MEDIA.hero.mainVisual}
+                aspectClass="aspect-[16/10]"
+                className="rounded-2xl"
+                caption="LIVE PRACTICAL COHORTS · BD"
+              />
             </div>
 
-            {/* Interactive 4-Step Pathway Bento Strip right inside Hero */}
-            <div className="rounded-[24px] bg-[#121212] text-[#FAF9F6] p-5 border border-white/10 shadow-xl bg-dark-dots">
-              <div className="flex items-center justify-between gap-2 mb-3.5">
+            {/* Sleek Interactive 4-Step Pathway Strip */}
+            <div className="rounded-3xl bg-[#121212] text-[#FAF9F6] p-4 sm:p-5 border border-black/[0.12] shadow-sm bg-dark-dots">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span className="inline-flex items-center gap-1.5 font-mono-spec text-[11px] uppercase tracking-wider text-[#CCFF00]">
                   <Sparkles className="w-3.5 h-3.5" />
-                  Interactive Core Pathway
+                  Core Pathway
                 </span>
                 <span className="font-bn text-[11px] text-neutral-400">
                   শিক্ষা → দক্ষতা → কর্মসংস্থান → আত্মনির্ভরশীলতা
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3.5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
                 {PATHWAY_STAGES.map((item, idx) => {
                   const isActive = idx === activeStage;
                   return (
@@ -222,14 +209,14 @@ export default function HeroEditorial({ onStartLearning }: HeroEditorialProps) {
                       type="button"
                       onClick={() => setActiveStage(idx)}
                       onMouseEnter={() => setActiveStage(idx)}
-                      className={`text-left px-3 py-2.5 rounded-xl border transition-all cursor-pointer ${
+                      className={`text-left px-3 py-2 rounded-2xl border transition-all cursor-pointer ${
                         isActive
-                          ? 'bg-[#CCFF00] text-[#121212] border-[#CCFF00] shadow-md'
+                          ? 'bg-[#CCFF00] text-[#121212] border-[#CCFF00]'
                           : 'bg-white/[0.04] text-neutral-300 border-white/10 hover:bg-white/[0.08]'
                       }`}
                     >
                       <div className="font-mono-spec text-[10px] opacity-70">{item.num}</div>
-                      <div className="font-display font-bold text-xs sm:text-[13px] leading-tight mt-0.5">
+                      <div className="font-display font-bold text-xs leading-tight mt-0.5">
                         {item.title}
                       </div>
                       <div
@@ -247,11 +234,11 @@ export default function HeroEditorial({ onStartLearning }: HeroEditorialProps) {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={stage.num}
-                  initial={{ opacity: 0, y: 6 }}
+                  initial={{ opacity: 0, y: 5 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
+                  exit={{ opacity: 0, y: -5 }}
                   transition={{ duration: 0.18 }}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white/[0.05] border border-white/10"
+                  className="px-3.5 py-2.5 rounded-2xl bg-white/[0.05] border border-white/10"
                 >
                   <p className="text-xs text-neutral-200 leading-relaxed">
                     <strong className="text-[#CCFF00]">{stage.headline}:</strong> {stage.detail}
@@ -264,12 +251,12 @@ export default function HeroEditorial({ onStartLearning }: HeroEditorialProps) {
       </div>
 
       {/* Sleek Running Marquee Strip */}
-      <div className="bg-[#121212] text-[#CCFF00] border-t border-white/10 py-3.5 overflow-hidden marquee-container">
+      <div className="bg-[#121212] text-[#CCFF00] border-t border-white/10 py-3 overflow-hidden marquee-container">
         <div className="animate-marquee-left items-center gap-8">
           {[...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS].map((text, idx) => (
             <span
               key={idx}
-              className="inline-flex items-center gap-8 font-display font-bold text-xs sm:text-sm tracking-[0.14em] uppercase whitespace-nowrap"
+              className="inline-flex items-center gap-8 font-display font-bold text-xs tracking-[0.12em] uppercase whitespace-nowrap"
             >
               <span className={text.match(/[\u0980-\u09FF]/) ? 'font-bn tracking-normal text-sm' : ''}>
                 {text}
