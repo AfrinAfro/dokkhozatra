@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import HeroEditorial from './components/HeroEditorial';
-import ImpactStatsSection from './components/ImpactStatsSection';
 import VisionBentoSection from './components/VisionBentoSection';
 import LeadershipSection from './components/LeadershipSection';
 import FeaturesEditorial from './components/FeaturesEditorial';
@@ -64,7 +63,6 @@ export default function App() {
       <Navbar onNavigateApply={navigateApply} onNavigateHome={navigateHome} />
       <main className="flex-1">
         <HeroEditorial onStartLearning={navigateApply} />
-        <ImpactStatsSection />
         <VisionBentoSection />
         <LeadershipSection />
         <FeaturesEditorial onStartLearning={navigateApply} />
