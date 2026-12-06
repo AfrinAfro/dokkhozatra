@@ -1,23 +1,85 @@
+import { useState, useEffect, useCallback } from 'react';
 import Navbar from './components/Navbar';
-import HeroSection from './components/HeroSection';
-import AboutBentoSection from './components/AboutBentoSection';
-import MissionPillarsSection from './components/MissionPillarsSection';
-import InitiativesGallerySection from './components/InitiativesGallerySection';
-import CollaborationHubSection from './components/CollaborationHubSection';
-import Footer from './components/Footer';
+import HeroEditorial from './components/HeroEditorial';
+import PathwayStrip from './components/PathwayStrip';
+import LeadershipSection from './components/LeadershipSection';
+import FeaturesEditorial from './components/FeaturesEditorial';
+import CoursesInitiativesSection from './components/CoursesInitiativesSection';
+import MomentsMarqueeSection from './components/MomentsMarqueeSection';
+import TestimonialsSection from './components/TestimonialsSection';
+import BengaliCtaSection from './components/BengaliCtaSection';
+import FooterEditorial from './components/FooterEditorial';
+import ApplyPage from './components/ApplyPage';
+
+function isApplyPath() {
+  return window.location.pathname.replace(/\/+$/, '') === '/apply';
+}
 
 export default function App() {
+  const [route, setRoute] = useState<'home' | 'apply'>(() => (isApplyPath() ? 'apply' : 'home'));
+  const [highlightedCourseId, setHighlightedCourseId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const onPop = () => setRoute(isApplyPath() ? 'apply' : 'home');
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  const navigateApply = useCallback(() => {
+    if (!isApplyPath()) {
+      window.history.pushState({}, '', '/apply');
+    }
+    setRoute('apply');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const navigateHome = useCallback((hash?: string) => {
+    if (isApplyPath()) {
+      window.history.pushState({}, '', '/');
+      setRoute('home');
+      setTimeout(() => {
+        if (hash) {
+          const target = document.querySelector(hash);
+          target?.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, 60);
+      return;
+    }
+
+    if (hash) {
+      const target = document.querySelector(hash);
+      target?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
+  if (route === 'apply') {
+    return <ApplyPage onBackHome={() => navigateHome('#home')} />;
+  }
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFBF9] text-[#0B131E]">
-      <Navbar />
+    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#121212]">
+      <Navbar onNavigateApply={navigateApply} onNavigateHome={navigateHome} />
       <main className="flex-1">
-        <HeroSection />
-        <AboutBentoSection />
-        <MissionPillarsSection />
-        <InitiativesGallerySection />
-        <CollaborationHubSection />
+        <HeroEditorial onStartLearning={navigateApply} />
+        <PathwayStrip />
+        <LeadershipSection />
+        <FeaturesEditorial onStartLearning={navigateApply} />
+        <CoursesInitiativesSection
+          onApply={navigateApply}
+          highlightedCourseId={highlightedCourseId}
+        />
+        <MomentsMarqueeSection />
+        <TestimonialsSection />
+        <BengaliCtaSection
+          onStartJourney={navigateApply}
+          onSelectCourse={(id) => setHighlightedCourseId(id)}
+        />
       </main>
-      <Footer />
+      <FooterEditorial onNavigateApply={navigateApply} onNavigateHome={navigateHome} />
     </div>
   );
 }

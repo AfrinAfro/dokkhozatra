@@ -2,15 +2,16 @@
 
 @layer base {
   :root {
-    --font-display: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
-    --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-    --font-bn: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-display: 'Syne', 'DM Sans', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-bn: 'Hind Siliguri', 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #fafbf9;
-    color: #0b131e;
+    background-color: #faf9f6;
+    color: #121212;
     overflow-x: hidden;
   }
 
@@ -21,30 +22,84 @@
   .font-bn {
     font-family: var(--font-bn);
   }
+
+  .font-mono-spec {
+    font-family: var(--font-mono);
+  }
 }
 
-/* Subtle dot pattern for Gen Z editorial tech canvas */
-.bg-dot-grid {
-  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
+/* Editorial tactile shadows (brutalist-lite, crisp 1px ink border aesthetic) */
+.ink-shadow {
+  box-shadow: 4px 4px 0px #121212;
 }
 
-.bg-dot-grid-dark {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-  background-size: 24px 24px;
+.ink-shadow-sm {
+  box-shadow: 2.5px 2.5px 0px #121212;
 }
 
-/* Smooth custom scrollbar */
+.ink-shadow-lime {
+  box-shadow: 4px 4px 0px #d4ff33;
+}
+
+.ink-shadow-coral {
+  box-shadow: 4px 4px 0px #ff5c35;
+}
+
+/* Subtle architectural graph paper texture */
+.bg-zine-grid {
+  background-image:
+    linear-gradient(to right, rgba(18, 18, 18, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 18, 18, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Infinite smooth marquee keyframes */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 34s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 38s linear infinite;
+}
+
+.marquee-container:hover .animate-marquee-left,
+.marquee-container:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Clean editorial scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #faf9f6;
+  border-left: 1px solid #121212;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 9999px;
+  background: #121212;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #ff5c35;
 }
