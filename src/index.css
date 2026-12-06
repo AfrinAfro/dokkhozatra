@@ -2,7 +2,7 @@
 
 @layer base {
   :root {
-    --font-display: 'Syne', 'DM Sans', system-ui, sans-serif;
+    --font-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;
     --font-sans: 'DM Sans', system-ui, sans-serif;
     --font-bn: 'Hind Siliguri', 'DM Sans', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -28,29 +28,22 @@
   }
 }
 
-/* Editorial tactile shadows (brutalist-lite, crisp 1px ink border aesthetic) */
-.ink-shadow {
-  box-shadow: 4px 4px 0px #121212;
+/* Refined architectural dot & hairline textures */
+.bg-editorial-dots {
+  background-image: radial-gradient(rgba(18, 18, 18, 0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-.ink-shadow-sm {
-  box-shadow: 2.5px 2.5px 0px #121212;
-}
-
-.ink-shadow-lime {
-  box-shadow: 4px 4px 0px #d4ff33;
-}
-
-.ink-shadow-coral {
-  box-shadow: 4px 4px 0px #ff5c35;
-}
-
-/* Subtle architectural graph paper texture */
-.bg-zine-grid {
+.bg-editorial-grid {
   background-image:
-    linear-gradient(to right, rgba(18, 18, 18, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(18, 18, 18, 0.045) 1px, transparent 1px);
-  background-size: 36px 36px;
+    linear-gradient(to right, rgba(18, 18, 18, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 18, 18, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.bg-dark-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 /* Infinite smooth marquee keyframes */
@@ -89,17 +82,17 @@
   animation-play-state: paused;
 }
 
-/* Clean editorial scrollbar */
+/* Smooth custom scrollbar */
 ::-webkit-scrollbar {
-  width: 9px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
   background: #faf9f6;
-  border-left: 1px solid #121212;
 }
 ::-webkit-scrollbar-thumb {
-  background: #121212;
+  background: rgba(18, 18, 18, 0.28);
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff5c35;
+  background: #121212;
 }

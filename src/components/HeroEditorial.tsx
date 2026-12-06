@@ -1,6 +1,7 @@
-import { motion } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Sparkles } from 'lucide-react';
-import { BRAND_INFO, HERO_SKILL_CHIPS, HERO_STATS } from '../data/siteContent';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, Sparkles, Users, Star } from 'lucide-react';
+import { BRAND_INFO, HERO_SKILL_CHIPS, PATHWAY_STAGES } from '../data/siteContent';
 import { SITE_MEDIA } from '../data/siteMedia.js';
 import MediaFrame from './MediaFrame';
 
@@ -12,182 +13,268 @@ const TICKER_ITEMS = [
   'PRACTICAL LEARNING',
   'SKILLS TO EMPLOYMENT',
   'YOUTH EMPOWERMENT',
+  'DOKKHOZATRA',
   'দক্ষতা থেকে কর্মসংস্থান',
-  'EDUCATION → SKILLS → EMPLOYMENT → SELF-RELIANCE',
   'আজকের শিক্ষা, আগামীর সক্ষমতা',
 ];
 
 export default function HeroEditorial({ onStartLearning }: HeroEditorialProps) {
-  return (
-    <section id="home" className="relative bg-zine-grid border-b border-[#121212] overflow-hidden">
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-16 lg:pb-20">
-        {/* Top Editorial Meta Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-7 mb-8 border-b border-[#121212]/20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#121212] text-[#D4FF33] text-xs font-mono-spec uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5" />
-            Empowering Future Leaders · 🇧🇩 Non-Profit Social Enterprise
-          </div>
-          <div className="font-bn text-sm sm:text-base font-bold text-[#121212] bg-[#D4FF33] px-3.5 py-1 border border-[#121212] -rotate-1 ink-shadow-sm">
-            “{BRAND_INFO.sloganBn}”
-          </div>
-        </div>
+  const [activeStage, setActiveStage] = useState(1);
+  const stage = PATHWAY_STAGES[activeStage];
 
-        {/* Broken-Grid Magazine Spread */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
-          {/* Left Editorial Column */}
-          <div className="lg:col-span-7 space-y-7">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+  return (
+    <section
+      id="home"
+      className="relative pt-28 sm:pt-32 lg:pt-36 bg-[#FAF9F6] bg-editorial-dots border-b border-black/10 overflow-hidden"
+    >
+      {/* Layered Soft Radial Ambient Glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 -left-24 w-[540px] h-[540px] rounded-full bg-[#CCFF00]/25 blur-[120px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-16 right-[-10%] w-[520px] h-[520px] rounded-full bg-[#FF5E3A]/15 blur-[130px]"
+      />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 lg:pb-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* LEFT: Kinetic Headline, Value Prop & Tactile Dual CTAs */}
+          <div className="lg:col-span-6 space-y-7">
+            {/* Live Community Pulse Pill */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="font-display font-extrabold text-[2.65rem] sm:text-6xl xl:text-[4.55rem] tracking-[-0.035em] leading-[0.98] text-[#121212]"
+              className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-black/10 shadow-xs"
             >
-              Build Skills That{' '}
-              <span className="inline-block bg-[#D4FF33] px-2.5 pb-1 border border-[#121212] -rotate-1">
-                Create
-              </span>{' '}
-              Opportunities.
-            </motion.h1>
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+              </span>
+              <span className="font-mono-spec text-[11px] font-semibold uppercase tracking-wider text-[#121212]">
+                🇧🇩 Bangladesh’s First Practical Learning System
+              </span>
+            </motion.div>
+
+            {/* Oversized Tight-Tracking Display Headline */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.06 }}
+              className="space-y-4"
+            >
+              <h1 className="font-display font-extrabold text-[2.7rem] sm:text-6xl xl:text-[4.25rem] tracking-[-0.04em] leading-[0.98] text-[#121212]">
+                Build Skills That{' '}
+                <span className="relative inline-block">
+                  <span className="relative z-10 px-2.5 py-0.5 bg-[#CCFF00] rounded-xl -rotate-1 inline-block border border-black/15">
+                    Create
+                  </span>
+                </span>{' '}
+                Opportunities.
+              </h1>
+
+              {/* Bengali Slogan Highlight */}
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <span className="font-bn text-lg sm:text-xl font-bold text-[#121212]">
+                  “{BRAND_INFO.sloganBn}”
+                </span>
+                <span className="inline-flex items-center px-3 py-0.5 rounded-full bg-[#FF5E3A]/12 text-[#FF5E3A] font-bn text-xs sm:text-sm font-bold border border-[#FF5E3A]/25">
+                  {BRAND_INFO.subSloganBn}
+                </span>
+              </div>
+            </motion.div>
 
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.08 }}
-              className="text-base sm:text-lg text-neutral-700 leading-relaxed max-w-2xl"
+              transition={{ duration: 0.5, delay: 0.12 }}
+              className="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-xl"
             >
-              <strong className="text-[#121212] font-bold">
+              <strong className="text-[#121212] font-semibold">
                 Dokkhozatra ({BRAND_INFO.bnName})
               </strong>{' '}
-              helps ambitious learners develop real-world skills through debate, leadership,
-              communication, entrepreneurship, public speaking, and practical learning experiences
-              designed for future success.
+              is a non-profit social enterprise helping ambitious learners build real-world skills
+              through debate, leadership, communication, entrepreneurship, AI, and hands-on
+              projects.
             </motion.p>
 
-            {/* Tactile Pill CTAs */}
+            {/* Dual Tactile Buttons with Smooth Hover Fill & Arrow Slide */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.14 }}
+              transition={{ duration: 0.5, delay: 0.18 }}
               className="flex flex-wrap items-center gap-3.5 pt-1"
             >
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={onStartLearning}
-                className="group inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#121212] text-[#FAF9F6] font-display font-bold text-sm sm:text-base border border-[#121212] ink-shadow-lime hover:bg-[#D4FF33] hover:text-[#121212] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+                className="group relative inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#121212] text-[#FAF9F6] font-display font-bold text-sm sm:text-base overflow-hidden shadow-[0_14px_30px_-10px_rgba(18,18,18,0.45)] cursor-pointer"
               >
-                Start Learning
-                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </button>
+                <span className="relative z-10 transition-colors duration-300 group-hover:text-[#121212]">
+                  Start Learning
+                </span>
+                <span className="relative z-10 w-6 h-6 rounded-full bg-[#CCFF00] text-[#121212] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1 group-hover:bg-[#121212] group-hover:text-[#CCFF00]">
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </span>
+                <span className="absolute inset-0 bg-[#CCFF00] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
+              </motion.button>
 
-              <a
+              <motion.a
                 href="#courses"
-                className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-white text-[#121212] font-display font-bold text-sm sm:text-base border border-[#121212] ink-shadow-sm hover:bg-[#FF5C35] hover:text-white hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                className="group inline-flex items-center gap-2 px-7 py-4 rounded-full bg-white/90 text-[#121212] font-display font-bold text-sm sm:text-base border border-black/15 hover:border-[#121212] hover:bg-white shadow-xs transition-all"
               >
                 Explore Programs
-                <ArrowDownRight className="w-4 h-4" />
-              </a>
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </motion.a>
             </motion.div>
 
-            {/* Tactile Sticker Skill Chips */}
+            {/* Skill Pill Cluster */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.22 }}
-              className="pt-2"
+              transition={{ duration: 0.55, delay: 0.26 }}
+              className="pt-2 flex flex-wrap items-center gap-2"
             >
-              <span className="block font-mono-spec text-[11px] uppercase tracking-wider text-neutral-500 mb-3">
-                Core Skill Tracks / What You Practice:
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {HERO_SKILL_CHIPS.map((chip) => (
-                  <motion.span
-                    key={chip.label}
-                    whileHover={{ scale: 1.07, rotate: 0 }}
-                    transition={{ type: 'spring', stiffness: 360, damping: 20 }}
-                    className={`inline-block px-3.5 py-1.5 rounded-full border border-[#121212] text-xs sm:text-sm font-bold cursor-default select-none ink-shadow-sm ${chip.rotate} ${chip.bg}`}
-                  >
-                    {chip.label}
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Editorial Stat Ledger */}
-            <div className="grid grid-cols-3 border border-[#121212] bg-white ink-shadow max-w-xl mt-4">
-              {HERO_STATS.map((stat, idx) => (
-                <div
-                  key={stat.label}
-                  className={`p-4 sm:p-5 ${idx !== 2 ? 'border-r border-[#121212]' : ''}`}
+              {HERO_SKILL_CHIPS.map((skill, idx) => (
+                <motion.span
+                  key={skill}
+                  whileHover={{ y: -2, scale: 1.04 }}
+                  className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors cursor-default ${
+                    idx === 0 || idx === 4
+                      ? 'bg-[#CCFF00]/75 text-[#121212] border-black/15'
+                      : idx === 6
+                        ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
+                        : 'bg-white/80 text-neutral-700 border-black/10'
+                  }`}
                 >
-                  <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#121212] tracking-tight">
-                    {stat.value}
-                  </div>
-                  <div className="font-mono-spec text-[11px] uppercase tracking-wider text-neutral-600 mt-1">
-                    {stat.label}
-                  </div>
-                </div>
+                  {skill}
+                </motion.span>
               ))}
-            </div>
+            </motion.div>
           </div>
 
-          {/* Right Collage / Editorial Visual Stack */}
+          {/* RIGHT: Dynamic Layered Bento Visual Showcase */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.16 }}
-            className="lg:col-span-5 relative pt-2 lg:pt-4"
+            transition={{ duration: 0.6, delay: 0.14 }}
+            className="lg:col-span-6 space-y-4"
           >
-            {/* Primary Workshop Frame */}
-            <motion.div
-              whileHover={{ rotate: -0.7, y: -4 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-              className="bg-white p-3 sm:p-4 border border-[#121212] ink-shadow rounded-2xl"
-            >
-              <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#121212]/15 font-mono-spec text-[11px] text-neutral-600">
-                <span>ISSUE 01 // PRACTICAL LEARNING</span>
-                <span className="px-2 py-0.5 bg-[#D4FF33] text-[#121212] border border-[#121212] font-bold">
-                  LIVE COHORTS
-                </span>
+            {/* Main Layered Photo Card + Floating Pulse Badges */}
+            <div className="relative group">
+              <div className="rounded-[28px] bg-white p-3 border border-black/10 shadow-[0_24px_60px_-20px_rgba(18,18,18,0.18)]">
+                <MediaFrame
+                  media={SITE_MEDIA.hero.mainVisual}
+                  className="rounded-[20px]"
+                  caption="LIVE PRACTICAL COHORTS · BD"
+                />
               </div>
-              <MediaFrame
-                media={SITE_MEDIA.hero.mainVisual}
-                className="rounded-xl"
-                caption="DHAKA & NATIONWIDE"
-              />
-              <div className="pt-3 flex items-center justify-between gap-2 text-xs">
-                <span className="font-bn font-bold text-[#121212]">
-                  {BRAND_INFO.subSloganBn} | {BRAND_INFO.subSloganEn}
-                </span>
-                <span className="font-mono-spec text-[10px] uppercase text-[#FF5C35] font-semibold">
-                  EST. BANGLADESH
-                </span>
-              </div>
-            </motion.div>
 
-            {/* Secondary Overlapping Polaroid Cutout (hidden on tiny screens for cleanliness) */}
-            <motion.div
-              whileHover={{ rotate: 0, scale: 1.03 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-              className="hidden sm:block w-56 ml-auto -mt-10 mr-3 relative z-10 bg-[#121212] p-2.5 border border-[#121212] ink-shadow-coral rounded-xl rotate-2"
-            >
-              <MediaFrame media={SITE_MEDIA.hero.stickerSnap} dark className="rounded-lg" />
-            </motion.div>
+              {/* Floating Top-Right Live Pulse Metric Card */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+                className="hidden sm:flex items-center gap-3 absolute -top-5 -right-3 lg:-right-5 px-4 py-3 rounded-2xl bg-[#121212] text-[#FAF9F6] border border-white/15 shadow-xl"
+              >
+                <div className="w-9 h-9 rounded-xl bg-[#CCFF00] text-[#121212] flex items-center justify-center shrink-0">
+                  <Users className="w-4 h-4" />
+                </div>
+                <div className="leading-tight">
+                  <div className="font-display font-extrabold text-base text-white">12k+ Learners</div>
+                  <div className="text-[11px] text-neutral-400">150+ Mentors · 4.9★ Rated</div>
+                </div>
+              </motion.div>
+
+              {/* Floating Bottom-Left Rating Sticker */}
+              <motion.div
+                whileHover={{ rotate: 0, scale: 1.04 }}
+                className="hidden sm:inline-flex items-center gap-1.5 absolute -bottom-3 left-6 px-3.5 py-1.5 rounded-full bg-[#CCFF00] text-[#121212] font-mono-spec text-[11px] font-bold border border-black/15 shadow-md -rotate-2"
+              >
+                <Star className="w-3.5 h-3.5 fill-[#121212]" />
+                NON-PROFIT SOCIAL ENTERPRISE
+              </motion.div>
+            </div>
+
+            {/* Interactive 4-Step Pathway Bento Strip right inside Hero */}
+            <div className="rounded-[24px] bg-[#121212] text-[#FAF9F6] p-5 border border-white/10 shadow-xl bg-dark-dots">
+              <div className="flex items-center justify-between gap-2 mb-3.5">
+                <span className="inline-flex items-center gap-1.5 font-mono-spec text-[11px] uppercase tracking-wider text-[#CCFF00]">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Interactive Core Pathway
+                </span>
+                <span className="font-bn text-[11px] text-neutral-400">
+                  শিক্ষা → দক্ষতা → কর্মসংস্থান → আত্মনির্ভরশীলতা
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3.5">
+                {PATHWAY_STAGES.map((item, idx) => {
+                  const isActive = idx === activeStage;
+                  return (
+                    <button
+                      key={item.num}
+                      type="button"
+                      onClick={() => setActiveStage(idx)}
+                      onMouseEnter={() => setActiveStage(idx)}
+                      className={`text-left px-3 py-2.5 rounded-xl border transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-[#CCFF00] text-[#121212] border-[#CCFF00] shadow-md'
+                          : 'bg-white/[0.04] text-neutral-300 border-white/10 hover:bg-white/[0.08]'
+                      }`}
+                    >
+                      <div className="font-mono-spec text-[10px] opacity-70">{item.num}</div>
+                      <div className="font-display font-bold text-xs sm:text-[13px] leading-tight mt-0.5">
+                        {item.title}
+                      </div>
+                      <div
+                        className={`font-bn text-[10px] mt-0.5 ${
+                          isActive ? 'text-[#121212]/80 font-semibold' : 'text-neutral-400'
+                        }`}
+                      >
+                        {item.bn}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={stage.num}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.18 }}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white/[0.05] border border-white/10"
+                >
+                  <p className="text-xs text-neutral-200 leading-relaxed">
+                    <strong className="text-[#CCFF00]">{stage.headline}:</strong> {stage.detail}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </motion.div>
         </div>
       </div>
 
-      {/* Kinetic Marquee Ticker */}
-      <div className="bg-[#121212] text-[#D4FF33] border-t border-[#121212] py-3.5 overflow-hidden marquee-container">
+      {/* Sleek Running Marquee Strip */}
+      <div className="bg-[#121212] text-[#CCFF00] border-t border-white/10 py-3.5 overflow-hidden marquee-container">
         <div className="animate-marquee-left items-center gap-8">
-          {[...TICKER_ITEMS, ...TICKER_ITEMS].map((text, idx) => (
+          {[...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS].map((text, idx) => (
             <span
               key={idx}
-              className="inline-flex items-center gap-8 font-display font-bold text-xs sm:text-sm tracking-widest uppercase whitespace-nowrap"
+              className="inline-flex items-center gap-8 font-display font-bold text-xs sm:text-sm tracking-[0.14em] uppercase whitespace-nowrap"
             >
               <span className={text.match(/[\u0980-\u09FF]/) ? 'font-bn tracking-normal text-sm' : ''}>
                 {text}
               </span>
-              <span className="w-2 h-2 rounded-full bg-[#FF5C35] inline-block" aria-hidden="true" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF5E3A]" aria-hidden="true" />
             </span>
           ))}
         </div>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { BRAND_INFO, NAV_ITEMS } from '../data/siteContent';
@@ -15,13 +15,13 @@ export function DokkhozatraMark({ className = 'w-9 h-9' }: { className?: string 
       <img
         src={SITE_MEDIA.brand.logo.src}
         alt={SITE_MEDIA.brand.logo.alt}
-        className={`${className} rounded-full object-cover border border-[#121212]`}
+        className={`${className} rounded-full object-cover border border-black/15`}
       />
     );
   }
   return (
     <span
-      className={`${className} rounded-full bg-[#121212] text-[#D4FF33] border border-[#121212] flex items-center justify-center font-display font-extrabold text-sm tracking-tighter shrink-0`}
+      className={`${className} rounded-full bg-[#121212] text-[#CCFF00] flex items-center justify-center font-display font-extrabold text-xs tracking-tighter shrink-0 shadow-xs`}
       aria-hidden="true"
     >
       DZ
@@ -31,10 +31,23 @@ export function DokkhozatraMark({ className = 'w-9 h-9' }: { className?: string 
 
 export default function Navbar({ onNavigateApply, onNavigateHome }: NavbarProps) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#FAF9F6]/92 backdrop-blur-md border-b border-[#121212]">
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+    <header className="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+      <div
+        className={`pointer-events-auto max-w-6xl mx-auto rounded-full transition-all duration-300 px-3 sm:px-4 h-[60px] flex items-center justify-between gap-4 border ${
+          scrolled
+            ? 'bg-[#FAF9F6]/85 backdrop-blur-xl border-black/12 shadow-[0_12px_40px_-12px_rgba(18,18,18,0.16)]'
+            : 'bg-[#FAF9F6]/70 backdrop-blur-lg border-black/10 shadow-[0_8px_30px_-14px_rgba(18,18,18,0.1)]'
+        }`}
+      >
         {/* Brand */}
         <a
           href="#home"
@@ -42,26 +55,21 @@ export default function Navbar({ onNavigateApply, onNavigateHome }: NavbarProps)
             e.preventDefault();
             onNavigateHome('#home');
           }}
-          className="flex items-center gap-3 group"
+          className="flex items-center gap-2.5 pl-1 group"
         >
-          <DokkhozatraMark className="w-9 h-9 transition-transform duration-200 group-hover:-rotate-6" />
-          <div className="leading-none">
-            <div className="flex items-baseline gap-2">
-              <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-[#121212]">
-                {BRAND_INFO.name}
-              </span>
-              <span className="font-bn font-bold text-sm text-[#FF5C35]">
-                {BRAND_INFO.bnName}
-              </span>
-            </div>
-            <span className="hidden sm:block font-mono-spec text-[10px] uppercase tracking-wider text-neutral-600 mt-0.5">
-              Practical Learning System · BD
+          <DokkhozatraMark className="w-8 h-8 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-6" />
+          <div className="flex items-baseline gap-1.5 leading-none">
+            <span className="font-display font-extrabold text-base sm:text-lg tracking-tight text-[#121212]">
+              {BRAND_INFO.name}
+            </span>
+            <span className="font-bn font-bold text-xs sm:text-sm text-[#FF5E3A]">
+              {BRAND_INFO.bnName}
             </span>
           </div>
         </a>
 
-        {/* Desktop Links */}
-        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1">
+        {/* Desktop Pill Nav */}
+        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-0.5">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
@@ -70,47 +78,49 @@ export default function Navbar({ onNavigateApply, onNavigateHome }: NavbarProps)
                 e.preventDefault();
                 onNavigateHome(item.href);
               }}
-              className="px-4 py-2 text-sm font-medium text-[#121212] hover:bg-[#121212] hover:text-[#FAF9F6] rounded-full transition-colors duration-150"
+              className="px-3.5 py-1.5 text-[13px] font-medium text-neutral-700 hover:text-[#121212] hover:bg-black/[0.06] rounded-full transition-colors"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        {/* CTA + Mobile Button */}
-        <div className="flex items-center gap-2.5">
-          <button
+        {/* Tactile CTA + Mobile Toggle */}
+        <div className="flex items-center gap-2">
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
             onClick={onNavigateApply}
-            className="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#D4FF33] text-[#121212] font-display font-bold text-sm border border-[#121212] ink-shadow-sm hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#121212] hover:text-[#D4FF33] active:translate-x-0 active:translate-y-0 transition-all cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#121212] text-[#CCFF00] font-display font-bold text-xs tracking-wide hover:bg-[#CCFF00] hover:text-[#121212] border border-[#121212] transition-colors cursor-pointer"
           >
             Get Started
-            <ArrowUpRight className="w-4 h-4" />
-          </button>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </motion.button>
 
           <button
             type="button"
             aria-label="Menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="lg:hidden w-10 h-10 rounded-full border border-[#121212] bg-white flex items-center justify-center text-[#121212] ink-shadow-sm cursor-pointer"
+            className="lg:hidden w-9 h-9 rounded-full bg-white/90 border border-black/10 flex items-center justify-center text-[#121212] cursor-pointer"
           >
-            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Floating Drawer */}
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden overflow-hidden bg-[#FAF9F6] border-t border-[#121212]"
+            className="pointer-events-auto lg:hidden max-w-6xl mx-auto mt-2.5 p-4 rounded-3xl bg-[#FAF9F6]/95 backdrop-blur-xl border border-black/10 shadow-2xl"
           >
-            <div className="px-4 py-5 flex flex-col gap-2">
+            <div className="flex flex-col gap-1">
               {NAV_ITEMS.map((item, idx) => (
                 <a
                   key={item.href}
@@ -120,24 +130,24 @@ export default function Navbar({ onNavigateApply, onNavigateHome }: NavbarProps)
                     setOpen(false);
                     onNavigateHome(item.href);
                   }}
-                  className="flex items-center justify-between px-4 py-3 rounded-xl border border-[#121212]/15 bg-white font-display font-bold text-base text-[#121212]"
+                  className="flex items-center justify-between px-4 py-3 rounded-2xl hover:bg-black/[0.05] font-display font-bold text-sm text-[#121212] transition-colors"
                 >
                   <span>{item.label}</span>
-                  <span className="font-mono-spec text-xs text-neutral-400">0{idx + 1}</span>
+                  <span className="font-mono-spec text-[11px] text-neutral-400">0{idx + 1}</span>
                 </a>
               ))}
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(false);
-                  onNavigateApply();
-                }}
-                className="mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#D4FF33] text-[#121212] font-display font-bold text-sm border border-[#121212] ink-shadow-sm cursor-pointer"
-              >
-                Get Started — Apply Now
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
             </div>
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                onNavigateApply();
+              }}
+              className="mt-3 w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#121212] text-[#CCFF00] font-display font-bold text-sm cursor-pointer"
+            >
+              Get Started — Apply Now
+              <ArrowUpRight className="w-4 h-4" />
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

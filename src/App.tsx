@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import HeroEditorial from './components/HeroEditorial';
-import PathwayStrip from './components/PathwayStrip';
+import VisionBentoSection from './components/VisionBentoSection';
 import LeadershipSection from './components/LeadershipSection';
 import FeaturesEditorial from './components/FeaturesEditorial';
 import CoursesInitiativesSection from './components/CoursesInitiativesSection';
@@ -39,8 +39,7 @@ export default function App() {
       setRoute('home');
       setTimeout(() => {
         if (hash) {
-          const target = document.querySelector(hash);
-          target?.scrollIntoView({ behavior: 'smooth' });
+          document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
         } else {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -49,8 +48,7 @@ export default function App() {
     }
 
     if (hash) {
-      const target = document.querySelector(hash);
-      target?.scrollIntoView({ behavior: 'smooth' });
+      document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -65,7 +63,7 @@ export default function App() {
       <Navbar onNavigateApply={navigateApply} onNavigateHome={navigateHome} />
       <main className="flex-1">
         <HeroEditorial onStartLearning={navigateApply} />
-        <PathwayStrip />
+        <VisionBentoSection />
         <LeadershipSection />
         <FeaturesEditorial onStartLearning={navigateApply} />
         <CoursesInitiativesSection
