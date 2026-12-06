@@ -161,12 +161,13 @@ export default function HeroEditorial({ onStartLearning }: HeroEditorialProps) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#211536]/80 via-transparent to-transparent" />
 
-                <div className="absolute bottom-4 inset-x-4 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#190E2B]/90 border border-white/20 text-xs font-semibold text-white">
-                    <Sparkles className="w-3.5 h-3.5 text-[#FFCB70]" />
-                    <span>Hands-On Practical Cohorts</span>
-                  </div>
-                  <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#B8F2D0] text-[#211536] text-xs font-bold">
+                <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#190E2B]/90 border border-white/20 text-xs font-semibold text-white">
+                  <Sparkles className="w-3.5 h-3.5 text-[#FFCB70]" />
+                  <span>Hands-On Practical Cohorts</span>
+                </div>
+
+                <div className="absolute bottom-4 right-4">
+                  <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#B8F2D0] text-[#211536] text-xs font-bold shadow-sm">
                     <Award className="w-3.5 h-3.5" />
                     Non-Profit Mission
                   </span>

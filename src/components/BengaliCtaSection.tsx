@@ -38,7 +38,18 @@ export default function BengaliCtaSection({
     <section id="join" className="py-20 lg:py-28 bg-white scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
-          <div className="relative rounded-[32px] bg-gradient-to-br from-[#211536] via-[#311A5A] to-[#4A268B] text-white p-7 sm:p-12 lg:p-14 shadow-2xl shadow-[#211536]/20 overflow-hidden bg-dark-purple-grid">
+          <div
+            style={{
+              background:
+                'linear-gradient(135deg, #211536 0%, #311A5A 52%, #4A268B 100%)',
+            }}
+            className="relative rounded-[32px] bg-[#211536] text-white p-7 sm:p-12 lg:p-14 shadow-2xl shadow-[#211536]/20 overflow-hidden"
+          >
+            {/* Subtle Grid Overlay (separate layer so it never overrides the gradient) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-dark-purple-grid opacity-70"
+            />
             {/* Soft Ambient Glows */}
             <div
               aria-hidden="true"
